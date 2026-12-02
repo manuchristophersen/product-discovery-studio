@@ -79,6 +79,7 @@ AZURE_OPENAI_TEMPERATURE=0.2     # optional – leave empty for reasoning models
 ```
 
 - The endpoint, key and deployment name are in the Azure portal → your Azure OpenAI resource → *Keys and Endpoint* / *Model deployments*.
+- `AZURE_OPENAI_ENDPOINT` can also be a full API-management gateway URL (`https://<gateway>/<path>/deployments/<name>/chat/completions?api-version=...`), as provided in some course labs; the notebook then calls that exact deployment URL.
 - `.env` is listed in `.gitignore`: **never commit it** and never show it in screenshots.
 - The notebook only prints whether each setting is present, never its value.
 
