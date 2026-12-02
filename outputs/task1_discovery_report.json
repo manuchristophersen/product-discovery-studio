@@ -1,0 +1,220 @@
+{
+  "analysis_text": "1. Business Problem Analysis – root causes, impact and opportunity\nRoot causes: discovery work is episodic and manual, relying on inconsistent templates and tacit facilitator skill; teams lack a shared, lightweight process and reusable artefacts; prioritization is subjective and poorly documented. Impact: long prep cycles, variable proposal quality, repeated rework, slow sales-to-delivery handoff, and missed scope/opportunity decisions. Opportunity: standardize a minimal, facilitator‑led discovery workflow that captures decisions, scores ideas objectively, and produces ready-to-send proposals — reducing time-to-decision, improving consistency and enabling reuse across engagements.\n\n2. Target Users and Pain Points – who suffers the problem and how\n- Consulting engagement leads and product managers: spend hours preparing workshops and write-ups; struggle to produce consistent proposals.\n- SMEs and delivery teams: receive incomplete problem definitions and unclear priorities, causing rework.\n- Client stakeholders: miss alignment when outputs are inconsistent or lack clear trade-offs.\nCommon pain points: long discovery cycles, inconsistent output quality, subjective prioritisation, weak traceability from insight → proposal, and steep onboarding for new consultants.\n\n3. Proposed Product Idea – ONE product concept with a name and value proposition\nName: DiscoveryPilot\nValue proposition: A lightweight, guided SaaS toolkit that accelerates and standardizes product discovery for consulting teams — facilitating fast workshops, objective idea scoring, and one-click proposal export so small teams can produce consistent, decision-ready plans in days, not weeks.\n\n4. Core Product Features – five features, each with a priority (High/Medium/Low)\n- Guided Discovery Canvas (High): step-by-step, time‑boxed templates (problem statement, users, outcomes, constraints) with prompts to capture decisions and assumptions.\n- Collaborative Workshop Mode (High): real‑time co-edit, facilitator timers, sticky-note captures, and role-based inputs to run 60–180 minute sessions with minimal prep.\n- Idea & Feature Prioritization Engine (High): simple configurable scoring (impact, confidence, effort), auto-ranking and sensitivity view to show trade-offs and recommended next‑steps.\n- Proposal Generator (Medium): exportable slide/doc with executive summary, prioritized roadmap, cost/effort estimates, and assumptions; editable before client delivery.\n- Reusable Library & Insights (Low): team templates, past-discovery fragments, scoring benchmarks and a searchable register to speed repeat engagements and onboarding.\n\nDesign constraints: single-tenant or small-team SaaS, minimal integration needs (CSV/Docs export), affordable per-seat pricing, and simple UX to keep development and adoption low-friction.",
+  "report": {
+    "product_name": "DiscoveryPilot",
+    "business_problem_analysis": "Discovery work is episodic, manual and reliant on tacit facilitator skill and ad-hoc templates. Teams lack a lightweight, shared process and reusable artefacts; prioritisation is subjective and poorly documented. This causes long preparation cycles, variable proposal quality, repeated rework, slow sales-to-delivery handoff, and missed scope/opportunity decisions. By standardising a minimal facilitator-led discovery workflow that captures decisions, scores ideas objectively and exports ready-to-send proposals, teams can reduce time-to-decision, improve consistency and reuse learning across engagements.",
+    "target_users": [
+      "Consulting engagement leads and product managers who run discovery workshops and prepare proposals",
+      "Subject-matter experts and delivery teams who need clear, decision-ready requirements",
+      "Client stakeholders who need transparent trade-offs and aligned priorities"
+    ],
+    "user_personas": [
+      {
+        "name": "Aisha – Engagement Lead",
+        "role": "Senior Consultant / Engagement Lead",
+        "goals": [
+          "Run tight, time-boxed discovery workshops that produce a clear problem statement and prioritized roadmap",
+          "Deliver consistent, client-ready proposals quickly to accelerate sales cycles"
+        ],
+        "pain_points": [
+          "Spends hours preparing workshop materials and manual write-ups with inconsistent quality",
+          "Decisions and trade-offs are not consistently documented, causing back-and-forth with clients"
+        ]
+      },
+      {
+        "name": "Tom – Delivery Manager",
+        "role": "Delivery Manager / Technical Lead",
+        "goals": [
+          "Receive clear, actionable proposals that include assumptions, priorities and effort estimates",
+          "Reduce rework by getting well-scoped, agreed-upon requirements from discovery"
+        ],
+        "pain_points": [
+          "Often gets incomplete problem definitions and undocumented prioritisation rationale",
+          "Onboarding new team members is slow because discovery artefacts vary by consultant"
+        ]
+      }
+    ],
+    "product_idea": "DiscoveryPilot is a lightweight, guided SaaS toolkit that accelerates and standardises product discovery for consulting teams by running efficient workshops, capturing decisions, scoring ideas objectively and producing one-click, editable proposals.",
+    "value_proposition": "Help small consulting teams produce consistent, decision-ready discovery outputs in days not weeks through guided workflows, objective scoring and exportable proposals.",
+    "core_features": [
+      {
+        "name": "Guided Discovery Canvas",
+        "description": "A step-by-step, time-boxed canvas with prompts for problem statement, users, outcomes, constraints and assumptions, capturing explicit decisions and unknowns.",
+        "priority": "High",
+        "user_value": "Reduces prep time and ensures consistent, complete discovery artefacts for engagement leads and delivery teams."
+      },
+      {
+        "name": "Collaborative Workshop Mode",
+        "description": "Real-time co-editing, facilitator timers, sticky-note captures and role-based input to run 60–180 minute sessions with minimal prep and clear facilitation controls.",
+        "priority": "High",
+        "user_value": "Enables engagement leads to run efficient workshops and captures stakeholder inputs transparently for client alignment."
+      },
+      {
+        "name": "Idea & Feature Prioritisation Engine",
+        "description": "Simple configurable scoring (impact, confidence, effort), auto-ranking, sensitivity view and recommended next steps to make trade-offs explicit.",
+        "priority": "High",
+        "user_value": "Replaces subjective prioritisation with an auditable, repeatable score that delivery managers and clients can review and trust."
+      },
+      {
+        "name": "Proposal Generator",
+        "description": "One-click export to editable slide/doc that includes executive summary, prioritized roadmap, cost/effort estimates and captured assumptions; ready for client delivery.",
+        "priority": "Medium",
+        "user_value": "Cuts proposal preparation time and ensures proposals are consistent and decision-ready for client handoff."
+      },
+      {
+        "name": "Reusable Library & Insights",
+        "description": "Team templates, past-discovery fragments, scoring benchmarks and a searchable register to speed repeat engagements and onboarding.",
+        "priority": "Low",
+        "user_value": "Helps new consultants ramp faster and lets teams reuse proven patterns to reduce repetitive prep work."
+      }
+    ],
+    "success_metrics": [
+      "Reduce average discovery-to-proposal time from weeks to <=3 days (or 50%+ reduction)",
+      "Increase proportion of proposals that are delivery-ready on first submission to >=70%",
+      "Reduce workshop prep time per engagement by 40%",
+      "Adoption: >=60% of consulting projects use DiscoveryPilot within 6 months",
+      "User satisfaction (NPS or CSAT) for discovery outputs >=30 (or equivalent)"
+    ],
+    "key_risks": [
+      "User adoption resistance: consultants may resist changing established facilitation habits.",
+      "Oversimplification: a lightweight workflow may not fit very complex, large-scale discovery needs.",
+      "Scoring misuse: misconfiguring or gaming the prioritisation engine could produce misleading recommendations.",
+      "Data security and single-tenant configuration complexity versus affordability constraints."
+    ]
+  },
+  "tool_analysis": {
+    "answer": "Results from the calculations:\n\nRICE scores\n- Guided Discovery Canvas: 160.0 (Must have)\n- Idea & Feature Prioritisation Engine: 90.0 (Should have)\n- Collaborative Workshop Mode: 78.8 (Should have)\n- Proposal Generator: 30.0 (Could have)\n- Reusable Library & Insights: 20.0 (Could have)\n\nImplementation effort (high-priority)\n- Guided Discovery Canvas: 2.0 weeks, team of 3, est. cost $14,400\n- Idea & Feature Prioritisation Engine: 5.5 weeks, team of 3, est. cost $39,600\n- Collaborative Workshop Mode: 11.0 weeks, team of 3, est. cost $79,200\n\nBudget check\n- ~2,000 Azure OpenAI requests/month (~1,500 tokens/request) ≈ $15/month — fits comfortably within a $300/month small-team budget.",
+    "tool_calls": [
+      {
+        "tool": "calculate_rice_score",
+        "args": {
+          "feature_name": "Guided Discovery Canvas",
+          "reach": 200,
+          "impact": 2,
+          "confidence": 0.8,
+          "effort": 2
+        },
+        "result": {
+          "feature": "Guided Discovery Canvas",
+          "rice_score": 160.0,
+          "priority_band": "Must have"
+        }
+      },
+      {
+        "tool": "calculate_rice_score",
+        "args": {
+          "feature_name": "Collaborative Workshop Mode",
+          "reach": 150,
+          "impact": 3,
+          "confidence": 0.7,
+          "effort": 4
+        },
+        "result": {
+          "feature": "Collaborative Workshop Mode",
+          "rice_score": 78.8,
+          "priority_band": "Should have"
+        }
+      },
+      {
+        "tool": "calculate_rice_score",
+        "args": {
+          "feature_name": "Idea & Feature Prioritisation Engine",
+          "reach": 180,
+          "impact": 2,
+          "confidence": 0.75,
+          "effort": 3
+        },
+        "result": {
+          "feature": "Idea & Feature Prioritisation Engine",
+          "rice_score": 90.0,
+          "priority_band": "Should have"
+        }
+      },
+      {
+        "tool": "calculate_rice_score",
+        "args": {
+          "feature_name": "Proposal Generator",
+          "reach": 100,
+          "impact": 1,
+          "confidence": 0.6,
+          "effort": 2
+        },
+        "result": {
+          "feature": "Proposal Generator",
+          "rice_score": 30.0,
+          "priority_band": "Could have"
+        }
+      },
+      {
+        "tool": "calculate_rice_score",
+        "args": {
+          "feature_name": "Reusable Library & Insights",
+          "reach": 120,
+          "impact": 0.5,
+          "confidence": 0.5,
+          "effort": 1.5
+        },
+        "result": {
+          "feature": "Reusable Library & Insights",
+          "rice_score": 20.0,
+          "priority_band": "Could have"
+        }
+      },
+      {
+        "tool": "estimate_implementation_effort",
+        "args": {
+          "feature_name": "Guided Discovery Canvas",
+          "complexity": "low",
+          "integrations": 0
+        },
+        "result": {
+          "feature": "Guided Discovery Canvas",
+          "estimated_weeks": 2.0,
+          "team_size": 3,
+          "estimated_cost_usd": 14400
+        }
+      },
+      {
+        "tool": "estimate_implementation_effort",
+        "args": {
+          "feature_name": "Collaborative Workshop Mode",
+          "complexity": "high",
+          "integrations": 2
+        },
+        "result": {
+          "feature": "Collaborative Workshop Mode",
+          "estimated_weeks": 11.0,
+          "team_size": 3,
+          "estimated_cost_usd": 79200
+        }
+      },
+      {
+        "tool": "estimate_implementation_effort",
+        "args": {
+          "feature_name": "Idea & Feature Prioritisation Engine",
+          "complexity": "medium",
+          "integrations": 1
+        },
+        "result": {
+          "feature": "Idea & Feature Prioritisation Engine",
+          "estimated_weeks": 5.5,
+          "team_size": 3,
+          "estimated_cost_usd": 39600
+        }
+      },
+      {
+        "tool": "check_budget_fit",
+        "args": {
+          "monthly_ai_requests": 2000,
+          "avg_tokens_per_request": 1500,
+          "monthly_budget_usd": 300
+        },
+        "result": {
+          "estimated_monthly_cost_usd": 15.0,
+          "monthly_budget_usd": 300.0,
+          "fits_budget": true
+        }
+      }
+    ]
+  }
+}

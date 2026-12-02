@@ -1,0 +1,258 @@
+{
+  "profiles": [
+    {
+      "framework": "LangChain",
+      "used_in": "Task 1",
+      "how_used": "Prompt templates, LCEL chains, Pydantic structured output, bound tools + tool-execution loop",
+      "workflow_style": "Linear chains (prompt → model → parser)",
+      "state_management": "Stateless; data passed explicitly between chains",
+      "multi_agent_support": "Limited (single agent with tools)",
+      "best_suited_for": "Well-defined steps that need structured, validated outputs and tool calls"
+    },
+    {
+      "framework": "LangGraph",
+      "used_in": "Task 2",
+      "how_used": "Typed shared state, 8 nodes, conditional routing, bounded review/revision loop",
+      "workflow_style": "Directed graph with cycles and conditional edges",
+      "state_management": "Explicit shared TypedDict state updated by every node",
+      "multi_agent_support": "Native (nodes can be agents); not required here",
+      "best_suited_for": "Multi-step stateful processes with decisions, loops and quality gates"
+    },
+    {
+      "framework": "Google ADK",
+      "used_in": "Task 3",
+      "how_used": "LlmAgent specialists via LiteLLM→Azure, async Runner, sessions, output_key state",
+      "workflow_style": "Agent-centric; parallel or workflow agents (Sequential/Parallel/Loop)",
+      "state_management": "Session state managed by the Runner/SessionService",
+      "multi_agent_support": "Native, first-class (sub-agents, workflow agents)",
+      "best_suited_for": "Teams of specialised collaborating agents"
+    },
+    {
+      "framework": "Microsoft-style agents",
+      "used_in": "Task 3",
+      "how_used": "Serial hand-off review pattern (Reviewer → Final Strategy) built with SequentialAgent",
+      "workflow_style": "Sequential conversation / hand-off between role agents",
+      "state_management": "Shared conversation + hand-off of previous agent output",
+      "multi_agent_support": "Native (role-based agent conversations)",
+      "best_suited_for": "Review chains and approval-style collaboration between roles"
+    }
+  ],
+  "metrics": [
+    {
+      "framework": "LangChain",
+      "output_produced": true,
+      "word_count": 1108,
+      "concepts_covered": 14,
+      "concept_coverage_%": 93.3,
+      "missing_concepts": "MVP"
+    },
+    {
+      "framework": "LangGraph",
+      "output_produced": true,
+      "word_count": 2318,
+      "concepts_covered": 13,
+      "concept_coverage_%": 86.7,
+      "missing_concepts": "pain points, target users"
+    },
+    {
+      "framework": "Google ADK",
+      "output_produced": true,
+      "word_count": 898,
+      "concepts_covered": 11,
+      "concept_coverage_%": 73.3,
+      "missing_concepts": "business problem, feasibility, next steps, risks"
+    },
+    {
+      "framework": "Microsoft-style agents",
+      "output_produced": true,
+      "word_count": 765,
+      "concepts_covered": 11,
+      "concept_coverage_%": 73.3,
+      "missing_concepts": "business problem, feasibility, pain points, value proposition"
+    }
+  ],
+  "ranking": [
+    {
+      "rank": 1,
+      "framework": "LangGraph",
+      "structured_outputs": 5,
+      "tool_calling": 3,
+      "state_management": 5,
+      "routing_and_review_loops": 5,
+      "multi_agent_collaboration": 3,
+      "output_coverage": 4.47,
+      "weighted_score": 4.32,
+      "score_%": 86.4
+    },
+    {
+      "rank": 2,
+      "framework": "Google ADK",
+      "structured_outputs": 3,
+      "tool_calling": 3,
+      "state_management": 5,
+      "routing_and_review_loops": 3,
+      "multi_agent_collaboration": 5,
+      "output_coverage": 3.93,
+      "weighted_score": 3.84,
+      "score_%": 76.8
+    },
+    {
+      "rank": 3,
+      "framework": "Microsoft-style agents",
+      "structured_outputs": 2,
+      "tool_calling": 3,
+      "state_management": 2,
+      "routing_and_review_loops": 5,
+      "multi_agent_collaboration": 5,
+      "output_coverage": 3.93,
+      "weighted_score": 3.49,
+      "score_%": 69.8
+    },
+    {
+      "rank": 4,
+      "framework": "LangChain",
+      "structured_outputs": 5,
+      "tool_calling": 5,
+      "state_management": 2,
+      "routing_and_review_loops": 2,
+      "multi_agent_collaboration": 2,
+      "output_coverage": 4.73,
+      "weighted_score": 3.31,
+      "score_%": 66.2
+    }
+  ],
+  "recommendation": {
+    "primary_framework": "LangGraph",
+    "weighted_score": 4.32,
+    "margin_over_runner_up": 0.48,
+    "runner_up": "Google ADK",
+    "rationale": "LangGraph ranked first with 86.4% of the maximum capability score, based on the capabilities demonstrated and validated in this project.",
+    "stage_recommendations": {
+      "Discovery (structured report + tools)": "LangChain",
+      "Planning workflow with review loop": "LangGraph",
+      "Specialist collaboration": "Google ADK",
+      "Review / approval hand-off": "Microsoft-style agents"
+    }
+  },
+  "llm_comparison": {
+    "evaluations": [
+      {
+        "framework": "LangChain",
+        "strengths_observed": [
+          "Strong structured outputs (Pydantic) and prompt templates used in Task 1",
+          "Highest measured concept coverage (93.3%) and strong output_coverage metric (4.73)",
+          "Excellent tool-calling and bound tool execution loop used successfully"
+        ],
+        "limitations_observed": [
+          "Stateless design; low state_management in this project (score 2)",
+          "Limited native multi-agent support and weaker routing/review-loop capabilities",
+          "Less suitable for long-lived, stateful decision processes"
+        ],
+        "best_stage_in_this_project": "Linear, well-defined steps that require validated structured outputs and explicit tool calls (e.g., extraction, single-pass transformations)",
+        "fit_for_small_team": "High",
+        "score": 6
+      },
+      {
+        "framework": "LangGraph",
+        "strengths_observed": [
+          "Strong explicit typed shared state and state management (score 5) used across 8 nodes",
+          "Excellent routing, conditional edges and bounded review/revision loops (score 5)",
+          "Highest overall capability ranking and weighted score in this project (rank 1, weighted_score 4.32)"
+        ],
+        "limitations_observed": [
+          "Tool-calling was moderate (score 3) in this project; not as tightly focused on Pydantic-style validators as LangChain",
+          "Directed-graph style with cycles is more complex to design and may impose learning overhead for small teams",
+          "Multi-agent support was present but moderate (score 3) here"
+        ],
+        "best_stage_in_this_project": "Multi-step, stateful processes with decisions, loops, quality gates and end-to-end orchestration",
+        "fit_for_small_team": "Medium",
+        "score": 9
+      },
+      {
+        "framework": "Google ADK",
+        "strengths_observed": [
+          "First-class multi-agent support and session-managed state (score 5 for multi-agent and state_management 5)",
+          "Agent-centric patterns (LlmAgent specialists, async Runner, sessions) used effectively in Task 3",
+          "Good fit for teams of specialized collaborating agents"
+        ],
+        "limitations_observed": [
+          "Lower concept coverage in this project (73.3%) and lower output_coverage (3.93)",
+          "Structured outputs were moderate (score 3) compared with LangChain and LangGraph",
+          "More agent-centric architecture can add complexity for small teams that need an affordable/simple system"
+        ],
+        "best_stage_in_this_project": "When multiple specialized agents and parallel/async workflows are needed (agent teams)",
+        "fit_for_small_team": "Low",
+        "score": 8
+      },
+      {
+        "framework": "Microsoft-style agents",
+        "strengths_observed": [
+          "Strong for sequential hand-off and reviewer -> final patterns (routing/review_loops score 5)",
+          "Native multi-agent role-based conversations worked well for review chains in Task 3",
+          "Clean sequential conversation and hand-off semantics for approvals"
+        ],
+        "limitations_observed": [
+          "Lower structured output support (score 2) and weaker state_management (score 2) in this project",
+          "Output coverage and concept coverage were lower (word_count 765, concept_coverage 73.3%)",
+          "Not focused on Pydantic-style validations or tool-heavy flows"
+        ],
+        "best_stage_in_this_project": "Review chains, approval workflows and sequential role hand-offs",
+        "fit_for_small_team": "Medium",
+        "score": 7
+      }
+    ],
+    "recommended_primary_framework": "LangGraph",
+    "recommendation_rationale": "LangGraph scored highest in the project's capability ranking (rank 1, weighted_score 4.32, score_% 86.4) and demonstrated the strongest state management, routing/conditional logic and review-loop capabilities — all core requirements for multi-step, stateful orchestration. The measured metrics and rankings show it best matches the needs of an orchestrator in this project.",
+    "recommended_combined_architecture": "Use LangGraph as the primary orchestrator for typed shared state, conditional routing and bounded review loops. Integrate LangChain components for steps that need robust structured outputs, prompt templates and reliable tool-calling (e.g., Pydantic-validated parsers and bound tools). Reserve Google ADK or Microsoft-style agents only for areas that require many specialised parallel agents or formal sequential human-style review roles respectively; keep those as optional subsystems to limit complexity and cost."
+  },
+  "best_practices": {
+    "Credentials loaded from environment / .env (not hard-coded)": true,
+    "Input validated before execution (Pydantic)": true,
+    "Structured outputs validated with Pydantic models": true,
+    "Tool selection by the model with execution log": true,
+    "Retries for transient / schema errors": true,
+    "Bounded review loop (revision limit)": true,
+    "Output-token limits on every agent": true,
+    "Agent errors captured and status recorded": true,
+    "Sequential task dependency checks": true,
+    "Task outputs persisted to outputs/": true,
+    "Single business requirement used unchanged": true,
+    "Validation checks for every task": true
+  },
+  "best_practice_coverage_%": 100.0,
+  "final_summary": {
+    "executive_summary": "DiscoveryPilot delivered a lightweight, affordable product-discovery orchestration solution for a small technology-consulting product team. The system focuses on accelerating product discovery and improving consistency in product-planning decisions by combining multi-agent collaboration, stateful workflow orchestration, and bounded review loops. All three core tasks passed validation: a LangChain-based Product Discovery Agent, a LangGraph Product Planning Workflow, and a multi-agent collaboration setup integrating ADK patterns with serial review. The test suite indicates robust execution: every task passed with full checks, best practices were fully implemented, and LangGraph emerged as the recommended orchestration framework.",
+    "frameworks_used": [
+      "LangGraph",
+      "Google ADK",
+      "Microsoft-style agents",
+      "LangChain"
+    ],
+    "completed_capabilities": [
+      "Stateful workflow orchestration with conditional routing and review loops",
+      "Multi-agent collaboration with serial review and error capture",
+      "Validated structured inputs and outputs (Pydantic)",
+      "Secure configuration using environment credentials and persisted task outputs"
+    ],
+    "final_framework_recommendation": "LangGraph is recommended as the orchestrator. It scored highest (rank 1, score 86.4%) and demonstrated superior state management, routing/conditional logic, and review-loop capabilities required for this project.",
+    "implementation_best_practices": [
+      "Load credentials from environment/.env rather than hard-coding",
+      "Validate inputs and structured outputs with Pydantic models",
+      "Implement bounded review loops and output-token limits to control costs and quality"
+    ],
+    "project_limitations": [
+      "Scope targeted to a small product-development team; scalability to large enterprise contexts untested",
+      "No long-term production monitoring or user-feedback loop implemented during this phase"
+    ],
+    "recommended_next_steps": [
+      "Implement a lightweight UI/dashboard for the product team to run and monitor discovery workflows",
+      "Deploy LangGraph orchestration in a staging environment and run pilot projects with real product teams to collect usage and feedback"
+    ],
+    "overall_project_score": 94.5,
+    "score_breakdown": {
+      "task_completion_%": 100.0,
+      "best_practice_coverage_%": 100.0,
+      "avg_concept_coverage_%": 81.6
+    }
+  }
+}

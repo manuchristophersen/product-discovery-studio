@@ -1,0 +1,285 @@
+{
+  "product_name": "DiscoveryPilot",
+  "clarified_requirements": [
+    "Provide a lightweight, facilitator-led Guided Discovery Canvas with prompts for problem statement, users, outcomes, constraints, assumptions, and unknowns, allowing explicit decision capture and timeboxing per session.",
+    "Implement Collaborative Workshop Mode enabling real-time co-editing, facilitator timers, sticky-note style inputs, role-based input controls, session templates for 60–180 minute workshops, and exportable session summaries.",
+    "Deliver an Idea & Feature Prioritisation Engine with configurable scoring axes (impact, confidence, effort), auto-ranking, sensitivity analysis view, audit trail of scores/decisions, and recommended next steps; allow basic configuration of weights and default scoring benchmarks.",
+    "Include a Proposal Generator that exports editable document/slide outputs containing executive summary, prioritized roadmap, cost/effort estimates, and captured assumptions; support one-click export and basic template editing.",
+    "Provide user management and role-based permissions for Engagement Lead, Contributor, Reviewer, and Viewer roles to control facilitation privileges and editing access during workshops.",
+    "Implement basic reusable Library & Insights as a minimal MVP: store templates, past discovery fragments, and scoring benchmarks with searchable tags; full benchmarking and analytics deferred to later.",
+    "Support collaboration and storage with secure cloud tenancy, basic single-organization isolation, and version history for canvases and proposals; ensure data export/import and basic audit logs for decisions.",
+    "Offer onboarding and minimal in-app guidance: short walk-throughs, tooltips for scoring, and sample workshop templates to reduce adoption resistance.",
+    "Maintain affordability and simplicity: prioritize mobile-responsive web app with minimal integrations (calendar, basic slide/doc export), and design for small product-development teams to build and operate.",
+    "Provide monitoring and metrics capture to measure success metrics like discovery-to-proposal time, first-submission delivery-readiness, adoption, and prep time reduction.",
+    "Non-functional: responsive UI, performance for small teams (up to 50 concurrent users per org), secure authentication (SAML optional in future), and GDPR-compliant data handling."
+  ],
+  "project_scope": "MVP focused on enabling small consulting teams to run time-boxed, facilitator-led discovery workshops, capture decisions and assumptions, objectively prioritise ideas, and generate editable proposal exports. The first release will deliver Guided Discovery Canvas, Collaborative Workshop Mode, Idea & Feature Prioritisation Engine (basic config), Proposal Generator (one-click editable exports), minimal Reusable Library, user roles, and core security/data export features. In scope: Guided Discovery Canvas with timeboxing and decision capture; Collaborative Workshop Mode: real-time co-editing, facilitator timers, sticky-note inputs, role-based controls, session templates; Idea & Feature Prioritisation Engine: configurable scoring (impact, confidence, effort), auto-ranking, sensitivity view, audit trail of scores; Proposal Generator: one-click export to editable slide/doc with executive summary, prioritized roadmap, effort estimates and captured assumptions; Minimal Reusable Library: templates and past discovery fragments with tag-based search; User management and role-based permissions (Engagement Lead, Contributor, Reviewer, Viewer); Basic cloud storage, version history, audit logs, and data export/import; Onboarding: short walkthroughs, tooltips, sample templates; Monitoring & success-metrics capture for time-to-proposal, adoption, prep-time reduction. Out of scope: Advanced analytics and benchmarking dashboards; Full enterprise single-tenant deployment and complex SSO (beyond basic OAuth/SAML optional roadmap); Deep integrations with project management tools (JIRA, Azure DevOps) beyond simple export; Mobile native apps (mobile-responsive web only in MVP); Extensive customisability of proposal templates and rich formatting beyond editable DOC/SLIDE exports; AI-assisted content generation (e.g., auto-writing proposals).",
+  "constraints": [
+    "Budget/affordability: MVP must be buildable by a small product team (2-4 engineers, 1 designer, 1 PM) within 4-6 months.",
+    "Simplicity: workflows and UI must be easy to learn; avoid heavy customisation and complex admin panels.",
+    "Security: support basic org isolation and compliant data handling; defer complex tenant isolation to later.",
+    "Performance: designed for small teams up to ~50 concurrent users per org; scale later as needed.",
+    "Delivery timeline: prioritize core facilitation and scoring features to deliver measurable impact within first release."
+  ],
+  "prioritized_features": [
+    {
+      "feature": "Guided Discovery Canvas",
+      "discovery_priority": "High",
+      "reach": 200,
+      "impact": 2.0,
+      "confidence": 0.85,
+      "effort": 2.0,
+      "rice_score": 170.0,
+      "rationale": "High user value (reduces prep time, standardises artefacts). Relatively simple UI-guided workflow; low integration complexity. Fast win for MVP.",
+      "rank": 1,
+      "moscow": "Must have"
+    },
+    {
+      "feature": "Idea & Feature Prioritisation Engine",
+      "discovery_priority": "High",
+      "reach": 170,
+      "impact": 3.0,
+      "confidence": 0.7,
+      "effort": 3.5,
+      "rice_score": 102.0,
+      "rationale": "Core to replacing subjective prioritisation; moderate complexity (configurable scoring, audit trail). Strong impact on decision quality; implement early after canvas.",
+      "rank": 2,
+      "moscow": "Must have"
+    },
+    {
+      "feature": "Collaborative Workshop Mode",
+      "discovery_priority": "High",
+      "reach": 180,
+      "impact": 2.0,
+      "confidence": 0.6,
+      "effort": 4.0,
+      "rice_score": 54.0,
+      "rationale": "Crucial for facilitated sessions but real-time co-editing and facilitation controls increase complexity; higher implementation effort and integration risk reduces confidence.",
+      "rank": 3,
+      "moscow": "Should have"
+    },
+    {
+      "feature": "Proposal Generator",
+      "discovery_priority": "Medium",
+      "reach": 140,
+      "impact": 1.0,
+      "confidence": 0.8,
+      "effort": 2.5,
+      "rice_score": 44.8,
+      "rationale": "Medium value for time-to-proposal; export templates are straightforward but require tidy formatting and template editing support.",
+      "rank": 4,
+      "moscow": "Should have"
+    },
+    {
+      "feature": "Reusable Library & Insights",
+      "discovery_priority": "Low",
+      "reach": 100,
+      "impact": 0.5,
+      "confidence": 0.85,
+      "effort": 1.5,
+      "rice_score": 28.3,
+      "rationale": "Useful for onboarding and reuse but lower immediate impact; can be implemented as a basic searchable template/fragments store for MVP.",
+      "rank": 5,
+      "moscow": "Could have"
+    }
+  ],
+  "feasibility_assessment": {
+    "items": [
+      {
+        "feature_name": "Guided Discovery Canvas",
+        "technical_feasibility": "High",
+        "complexity": "low",
+        "integrations": 1,
+        "key_risk": "Ambiguous UX flows leading to user confusion",
+        "mitigation": "Design simple step-based guided workflow; include templates and inline help; user testing with 5-8 users early",
+        "estimated_weeks": 3.5,
+        "estimated_cost_usd": 25200
+      },
+      {
+        "feature_name": "Idea & Feature Prioritisation Engine",
+        "technical_feasibility": "Medium",
+        "complexity": "medium",
+        "integrations": 2,
+        "key_risk": "Scoring model complexity and auditability requirements",
+        "mitigation": "Start with fixed scoring templates (RICE, custom weight presets), store immutable audit trail for evaluations; implement config as simple presets and defer full admin UI",
+        "estimated_weeks": 7.0,
+        "estimated_cost_usd": 50400
+      },
+      {
+        "feature_name": "Collaborative Workshop Mode",
+        "technical_feasibility": "Medium",
+        "complexity": "high",
+        "integrations": 3,
+        "key_risk": "Real-time sync conflicts and performance for concurrent users",
+        "mitigation": "Use operational transforms or CRDT via managed services (e.g., Azure SignalR + lightweight CRDT library), limit concurrency features in MVP (max 10 live editors), implement facilitated controls server-side",
+        "estimated_weeks": 12.5,
+        "estimated_cost_usd": 90000
+      },
+      {
+        "feature_name": "Proposal Generator",
+        "technical_feasibility": "High",
+        "complexity": "medium",
+        "integrations": 2,
+        "key_risk": "Quality and consistency of generated proposals; template management complexity",
+        "mitigation": "Use Azure OpenAI with prompt templates and post-generation formatting; include simple editable templates and preview; provide user feedback loop to refine prompts",
+        "estimated_weeks": 7.0,
+        "estimated_cost_usd": 50400
+      },
+      {
+        "feature_name": "Reusable Library & Insights",
+        "technical_feasibility": "High",
+        "complexity": "low",
+        "integrations": 1,
+        "key_risk": "Search relevance and content organization",
+        "mitigation": "Implement basic tag/category filters and full-text search using Azure Cognitive Search; seed with starter templates and allow simple import/export",
+        "estimated_weeks": 3.5,
+        "estimated_cost_usd": 25200
+      }
+    ],
+    "overall_feasibility": "High",
+    "recommended_tech_stack": [
+      "Frontend: React with TypeScript, MUI or Tailwind CSS",
+      "Backend: Node.js (TypeScript) with Express or Fastify",
+      "Realtime: Azure SignalR Service",
+      "AI: Azure OpenAI (GPT), Azure Cognitive Services for Embedding/Search",
+      "Database: PostgreSQL (managed) for core data, Redis for transient state/workshop locks",
+      "Hosting: Azure App Service or Azure Container Instances, Azure SQL/Postgres managed",
+      "Auth: Azure AD B2C for SSO and org isolation"
+    ],
+    "summary": "All proposed features are feasible for a small team within the 4-6 month constraint if prioritized as listed. Start with 'Guided Discovery Canvas' and 'Idea & Feature Prioritisation Engine' for MVP, implement 'Proposal Generator' and 'Reusable Library' as secondary features. Keep 'Collaborative Workshop Mode' limited in scope (small concurrency, facilitator-controlled) to reduce complexity. Use managed Azure services (Azure OpenAI, SignalR Service, Azure Cognitive Search) to accelerate development and reduce operational burden."
+  },
+  "roadmap": [
+    {
+      "phase": "Phase 1 – MVP",
+      "timeframe": "Months 0-3",
+      "goals": [
+        "Deliver core discovery and prioritisation capabilities for early adopters",
+        "Validate product-market fit and core workflows with 10-20 pilot teams",
+        "Establish secure multi-tenant foundation and basic templates"
+      ],
+      "features": [
+        "Guided Discovery Canvas",
+        "Idea & Feature Prioritisation Engine",
+        "Basic Auth (Azure AD B2C) & Org isolation",
+        "PostgreSQL schema for projects and artefacts",
+        "Simple export/print (PDF) templates"
+      ],
+      "deliverables": [
+        "Working web app with guided canvas and prioritisation engine integrated into one flow",
+        "Admin docs for scoring templates (RICE, preset weights)",
+        "Pilot onboarding materials and 5 starter templates",
+        "Audit trail for prioritisation decisions"
+      ],
+      "success_metrics": [
+        "Pilot NPS ≥ 40",
+        "10 pilot teams using weekly",
+        "Average time to complete a discovery canvas reduced by ≥50%",
+        "Prioritisation adoption rate ≥ 60% among pilot users"
+      ]
+    },
+    {
+      "phase": "Phase 2 – Expansion & Automation",
+      "timeframe": "Months 4-8",
+      "goals": [
+        "Add automation, content reuse and proposal generation to speed time-to-proposal",
+        "Improve AI-assisted outputs and searchability",
+        "Prepare platform for collaborative sessions with limited real-time features"
+      ],
+      "features": [
+        "Proposal Generator (Azure OpenAI integration)",
+        "Reusable Library & Insights (search with Azure Cognitive Search)",
+        "Improved scoring presets and audit view",
+        "Export templates editor & nicer PDF/Markdown outputs",
+        "Background jobs, Redis for locks and transient state"
+      ],
+      "deliverables": [
+        "Proposal generator integrated with templates and previews",
+        "Searchable reusable library with tagging and starter content",
+        "Admin UI for scoring presets and immutable audit logs",
+        "Ops runbook for AI prompts and prompt-feedback loop"
+      ],
+      "success_metrics": [
+        "Proposal generation used in ≥ 50% of pilot proposals",
+        "Search reuse rate ≥ 30%",
+        "Time from final canvas to first proposal ≤ 2 hours",
+        "AI generation precision (user-rated) ≥ 70%"
+      ]
+    },
+    {
+      "phase": "Phase 3 – Workshops & Scale",
+      "timeframe": "Months 9-12",
+      "goals": [
+        "Enable collaborative workshops at low latency for small facilitator-led groups",
+        "Scale platform and harden security and org features",
+        "Polish UX and onboarding for broader roll-out"
+      ],
+      "features": [
+        "Collaborative Workshop Mode (MVP: max 10 concurrent editors, facilitator controls)",
+        "Realtime sync with Azure SignalR Service and CRDT library",
+        "Performance and security hardening, SSO improvements",
+        "Analytics dashboard for usage and outcomes"
+      ],
+      "deliverables": [
+        "Facilitated workshop mode with role controls and session recording",
+        "Realtime architecture and scalability plan",
+        "Analytics dashboard and customer success playbook",
+        "Beta release to broader customer groups"
+      ],
+      "success_metrics": [
+        "Live workshop sessions run by ≥ 5 customers",
+        "Avg concurrent editors ≤ 10 with <200ms update latency for core ops",
+        "Feature adoption: 30% of active customers use workshop mode",
+        "Retention at 30 days ≥ 60%"
+      ]
+    }
+  ],
+  "proposal": {
+    "title": "Discovery Accelerator for Consulting Teams - MVP Proposal",
+    "executive_summary": "A focused, affordable SaaS to cut time-to-proposal and standardise discovery work for small technology consulting teams. MVP delivers a Guided Discovery Canvas, basic real-time Collaborative Workshop Mode (facilitator-led), an Idea & Feature Prioritisation Engine with audit trail, a one-click Proposal Generator (editable exports), a Minimal Reusable Library, role-based permissions, and core security and export features. The roadmap targets pilot validation in months 0–3 and staged rollouts of AI-assisted generation and realtime collaboration in months 4–12.",
+    "problem_statement": "Consulting teams spend excessive time on discovery: defining problems, aligning stakeholders, prioritising ideas, and drafting proposals. This leads to inconsistent decisions, long prep and delivery times, and lost business opportunities.",
+    "solution_overview": "Deliver an opinionated, time-boxed, facilitator-led discovery platform that guides teams through a standardised canvas, collects decisions and assumptions, enables objective scoring of ideas, and generates editable proposal exports. Use managed Azure services to reduce build time and operational overhead.",
+    "target_users": [
+      "Engagement Leads (facilitators)",
+      "Consultants / Contributors",
+      "Solution Architects / Reviewers",
+      "Client Stakeholders / Viewers"
+    ],
+    "mvp_scope": [
+      "Guided Discovery Canvas with timeboxing and decision capture",
+      "Idea & Feature Prioritisation Engine (preset scoring: RICE & configurable weights, auto-ranking, sensitivity view, audit trail)",
+      "Collaborative Workshop Mode (real-time co-editing, facilitator timers, sticky-note inputs, role-based controls, session templates; limited to ~10 concurrent editors)",
+      "Proposal Generator (one-click editable DOC/SLIDE exports with executive summary, prioritized roadmap, effort estimates, captured assumptions)",
+      "Minimal Reusable Library (tagged templates & past fragments, basic search)",
+      "User roles & org isolation (Engagement Lead, Contributor, Reviewer, Viewer)",
+      "Basic cloud storage, version history, audit logs, data export/import",
+      "Onboarding walkthroughs, tooltips, sample templates",
+      "Monitoring & success-metrics capture (time-to-proposal, adoption, prep-time reduction)"
+    ],
+    "implementation_strategy": "Phase delivery over 12 months with a tight MVP in Months 0–3 focused on Guided Discovery Canvas and Prioritisation Engine to validate core workflows with 10–20 pilots. Use React + TypeScript front-end, Node.js backend, PostgreSQL, Redis for transient state, Azure SignalR for real-time, Azure OpenAI and Cognitive Search for Phase 2 features. Limit complexity: fixed scoring presets, small concurrency for workshops, managed services to reduce ops. Deliver frequent demos to pilot customers and iterate based on usage metrics.",
+    "team_and_budget": "Small cross-functional team: Product Manager (1), Designer (0.5–1), Frontend Engineers (2), Backend Engineer (1–2), QA/PM (0.5), DevOps (0.5) — scale as needed. Estimated MVP cost by feature (engineering effort + infra): Guided Discovery Canvas ~3.5 weeks / $25k; Prioritisation Engine ~7 weeks / $50k; Proposal Generator ~7 weeks / $50k; Collaborative Workshop Mode ~12.5 weeks / $90k (de-scoped for MVP concurrency limits); Reusable Library ~3.5 weeks / $25k. Total development ~4–6 months and dev cost range ~$200k–$250k plus managed service / hosting (~$2k–$5k/month) and pilot support.",
+    "risks_and_mitigations": [
+      "Ambiguous UX flows causing confusion — mitigate with step-based guided workflow, templates, inline help and early user tests (5–8 users).",
+      "Realtime sync conflicts and performance issues — mitigate by using managed SignalR + lightweight CRDT and limiting concurrency to ~10 editors in MVP; server-side facilitator controls.",
+      "Scoring model complexity — mitigate by shipping fixed scoring presets (RICE, preset weights), immutable audit trail, and admin presets UI later.",
+      "Proposal quality / template management — mitigate by providing editable templates, preview, and feedback loop; defer rich template customisation.",
+      "Search relevance in library — mitigate by implementing tag filters and seeded starter templates; improve with analytics in Phase 2."
+    ],
+    "success_metrics": [
+      "Pilot NPS ≥ 40",
+      "10 pilot teams active weekly within 3 months",
+      "Average time to complete a discovery canvas reduced ≥ 50%",
+      "Prioritisation adoption rate ≥ 60% among pilot users",
+      "Proposal generation used in ≥ 50% of pilot proposals (Phase 2)"
+    ],
+    "next_steps": [
+      "Approve MVP budget and core team hiring (product, 2x frontend, 1x backend, designer 0.5)",
+      "Kickoff: 4-week discovery & design sprint with 5–8 pilot users to finalise Guided Discovery Canvas flows and scoring presets",
+      "Build Phase 1 (Months 0–3): deliver canvas + prioritisation + basic auth + exports, run pilots",
+      "Measure success metrics and iterate; schedule Phase 2 (Months 4–8) to add Proposal Generator and Reusable Library",
+      "Prepare ops runbook for Azure services and pilot support"
+    ]
+  },
+  "final_review_score": 8,
+  "revisions": 0,
+  "finalization_reason": "approved by reviewer"
+}
